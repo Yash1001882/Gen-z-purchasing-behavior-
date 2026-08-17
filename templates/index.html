@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credibility over reach — Gen Z social commerce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0A1120; --ink2:#0F182B; --surface:#151F36; --raise:#1B2743;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#E7EDF9; --muted:#8494B4; --dim:#5D6B88;
+  --cred:#5B8FF9; --pop:#F6BD16; --trust:#9270CA; --engage:#5AD8A6; --content:#FF9D4D;
+  --pos:#4ECDC4; --neg:#FF6B6B;
+  --display:'Space Grotesk',sans-serif; --body:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--body);
+  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.12;letter-spacing:-.02em}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(10,17,32,.82);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:30px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);
+  font-weight:700;font-size:14px;letter-spacing:-.01em}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--cred);
+  box-shadow:0 0 14px var(--cred)}
+nav .links{display:flex;gap:26px;margin-left:auto;font-size:13px;color:var(--muted)}
+nav .links a{text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;transition:.2s}
+nav .links a:hover,nav .links a.on{color:var(--text);border-color:var(--cred)}
+
+/* hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden}
+#stage{position:absolute;inset:0;z-index:0}
+.hero .wrap{position:relative;z-index:2;padding-top:70px;padding-bottom:70px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim);display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.eyebrow::after{content:"";height:1px;width:64px;background:var(--line2)}
+.hero h1{font-size:clamp(38px,6.4vw,74px);max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--cred)}
+.hero h1 s{text-decoration:none;color:var(--pop);opacity:.55}
+.lede{margin-top:24px;max-width:56ch;font-size:17px;color:var(--muted)}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:11px;
+  font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line2);
+  background:var(--surface);color:var(--text);cursor:pointer;transition:.2s;font-family:var(--body)}
+.btn:hover{background:var(--raise);transform:translateY(-1px)}
+.btn.primary{background:var(--cred);border-color:var(--cred);color:#08101f}
+.btn.primary:hover{background:#7BA5FF}
+
+/* stat strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{background:var(--ink);padding:26px 28px}
+.stat .k{font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:-.02em}
+.stat .l{font-size:12px;color:var(--dim);margin-top:6px;letter-spacing:.02em}
+
+/* sections */
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:40px}
+.sec-head h2{font-size:clamp(26px,3.4vw,38px)}
+.sec-head p{color:var(--muted);max-width:62ch;margin-top:12px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card h3{font-size:15px;margin-bottom:4px}
+.card .sub{font-size:12.5px;color:var(--dim);margin-bottom:18px}
+.chart{position:relative;height:300px}
+.chart.tall{height:380px}
+
+/* verdict cards */
+.versus{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center}
+.vcard{border-radius:var(--r);padding:26px;border:1px solid var(--line);background:var(--surface)}
+.vcard.win{border-color:rgba(91,143,249,.5);background:linear-gradient(180deg,rgba(91,143,249,.11),transparent)}
+.vcard.lose{opacity:.7}
+.vcard .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.vcard .or{font-family:var(--mono);font-size:46px;font-weight:600;margin:10px 0 2px;letter-spacing:-.03em}
+.vcard.win .or{color:var(--cred)} .vcard.lose .or{color:var(--pop)}
+.vcard .meta{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.vs{font-family:var(--display);font-size:13px;color:var(--dim);letter-spacing:.1em}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--dim);padding:10px 12px;border-bottom:1px solid var(--line2)}
+td{padding:11px 12px;border-bottom:1px solid var(--line)}
+td.n{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-family:var(--mono);font-size:11px}
+.pill.yes{background:rgba(78,205,196,.16);color:var(--pos)}
+.pill.no{background:rgba(255,107,107,.15);color:var(--neg)}
+
+/* form */
+.fgroup{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 24px;margin-bottom:16px}
+.fgroup summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;font-family:var(--display);font-weight:500}
+.fgroup summary::-webkit-details-marker{display:none}
+.fgroup .chip{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.fgroup .blurb{font-size:12.5px;color:var(--dim);font-family:var(--body);font-weight:400;margin-left:auto}
+.fields{margin-top:20px;display:grid;gap:14px}
+.field{display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:center}
+.field label{font-size:13.5px;color:var(--muted)}
+.seg{display:flex;gap:5px;background:var(--ink2);padding:4px;border-radius:10px}
+.seg input{display:none}
+.seg label{flex:1;text-align:center;padding:7px 8px;border-radius:7px;font-size:12px;
+  cursor:pointer;color:var(--dim);transition:.16s;user-select:none}
+.seg input:checked+label{background:var(--raise);color:var(--text);font-weight:600}
+select{width:100%;background:var(--ink2);border:1px solid var(--line);color:var(--text);
+  padding:9px 11px;border-radius:9px;font-family:var(--body);font-size:13px}
+
+/* result */
+#result{display:none;margin-top:24px}
+#result.on{display:block;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.gauge{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.gauge .big{font-family:var(--mono);font-size:62px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.bar{height:9px;border-radius:20px;background:var(--ink2);overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;border-radius:20px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+
+/* segments */
+.persona{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.persona .n{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.persona h3{margin:8px 0 14px;font-size:18px}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.kv:last-child{border:none}
+.kv b{font-family:var(--mono);font-weight:600}
+
+.note{background:var(--ink2);border-left:2px solid var(--pop);border-radius:0 10px 10px 0;
+  padding:16px 20px;font-size:13.5px;color:var(--muted);margin-top:20px}
+footer{padding:44px 0;color:var(--dim);font-size:12.5px}
+.warn{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);
+  border-radius:10px;padding:14px 18px;margin:18px 0;font-size:13px}
+
+@media(max-width:900px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  .versus{grid-template-columns:1fr}
+  .field{grid-template-columns:1fr}
+  nav .links{gap:16px;font-size:12px;overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="badge" viewBox="0 0 24 24"><path d="M12 2.6l2.5 5 5.5.8-4 3.9.95 5.5L12 15.2 7.05 17.8 8 12.3 4 8.4l5.5-.8z"/></symbol>
+<symbol id="megaphone" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 001 1h3l6 4V6L7 10H4a1 1 0 00-1 1z"/><path d="M17 8.5a4 4 0 010 7"/><path d="M20 6a8 8 0 010 12"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h4l2.5-7 4 14 3-7h6.5"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="M12 3l8.5 4.5L12 12 3.5 7.5z"/><path d="M3.5 12L12 16.5 20.5 12"/><path d="M3.5 16.5L12 21l8.5-4.5"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0115 0"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 20v-6"/><path d="M13 20V8"/><path d="M18 20v-9"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 015.5 3H19v16H5.5A1.5 1.5 0 004 20.5z"/><path d="M4 17.5A1.5 1.5 0 015.5 16H19"/></symbol>
+</defs></svg>
+
+<nav><div class="wrap">
+  <div class="brand"><span class="dot"></span>CREDIBILITY&nbsp;/&nbsp;REACH</div>
+  <div class="links">
+    <a href="#finding" class="on">Finding</a><a href="#analyser">Analyser</a>
+    <a href="#evidence">Evidence</a><a href="#models">Models</a>
+    <a href="#segments">Segments</a><a href="#method">Method</a>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <div id="stage"></div>
+  <div class="wrap">
+    <div class="eyebrow">Gen Z · social commerce · n = 308</div>
+    <h1>Gen Z buy on <em>credibility</em>, not on <s>reach</s>.</h1>
+    <p class="lede">Follower counts, repeated exposure and campaign scale explain nothing
+      about whether a Gen Z shopper responds to an advertisement. Perceived expertise does —
+      and it holds after controlling for how well the advertisement itself is made.</p>
+    <div class="cta">
+      <a class="btn primary" href="#analyser">Run the analyser <svg class="icon"><use href="#arrow"/></svg></a>
+      <a class="btn" href="#evidence">See the evidence</a>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="stat"><div class="k" style="color:var(--cred)" id="s-or">—</div><div class="l">Odds ratio, credibility</div></div>
+  <div class="stat"><div class="k" style="color:var(--pop)" id="s-pop">—</div><div class="l">Odds ratio, popularity</div></div>
+  <div class="stat"><div class="k" id="s-auc">—</div><div class="l">ROC-AUC, best model</div></div>
+  <div class="stat"><div class="k" id="s-r2">—</div><div class="l">Pseudo-R², ordinal model</div></div>
+</div>
+
+<!-- FINDING -->
+<section id="finding"><div class="wrap">
+  <div class="sec-head">
+    <h2>One construct survives the test</h2>
+    <p>Both cues were entered into the same proportional-odds model alongside engagement,
+      trust, advertisement content, persuasive language and demographics. Only one of them
+      changed the outcome.</p>
+  </div>
+  <div class="versus">
+    <div class="vcard win">
+      <div class="tag">Influencer credibility</div>
+      <div class="or" id="v-cred">—</div>
+      <div class="meta" id="v-cred-m">—</div>
+      <p style="margin-top:14px;color:var(--muted);font-size:13.5px">A one standard deviation
+        rise in perceived expertise raises the odds of a positive purchase response.</p>
+    </div>
+    <div class="vs">TESTED&nbsp;AGAINST</div>
+    <div class="vcard lose">
+      <div class="tag">Popularity and exposure</div>
+      <div class="or" id="v-pop">—</div>
+      <div class="meta" id="v-pop-m">—</div>
+      <p style="margin-top:14px;color:var(--muted);font-size:13.5px">Fame without expertise,
+        repetition and campaign scale show no independent effect once credibility is in the model.</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card"><h3>Nested likelihood-ratio tests</h3>
+      <div class="sub">Does each construct add explanatory power to the other?</div>
+      <div class="chart"><canvas id="c-lr"></canvas></div></div>
+    <div class="card"><h3>Effect sizes across the model</h3>
+      <div class="sub">Odds ratios, 95% intervals. Dashed line is no effect.</div>
+      <div class="chart"><canvas id="c-odds"></canvas></div></div>
+  </div>
+</div></section>
+
+<!-- ANALYSER -->
+<section id="analyser"><div class="wrap">
+  <div class="sec-head">
+    <h2>Analyser</h2>
+    <p>Answer as a Gen Z shopper would. The trained model returns the probability of a positive
+      response to social commerce advertising, and places the profile in a behavioural segment.</p>
+  </div>
+  <div id="warn"></div>
+  <form id="form"></form>
+  <button class="btn primary" id="go" style="margin-top:6px">
+    Predict response <svg class="icon"><use href="#arrow"/></svg></button>
+
+  <div id="result">
+    <div class="card">
+      <div class="gauge">
+        <div>
+          <div class="big" id="r-prob">—</div>
+          <div style="color:var(--muted);font-size:14px" id="r-verdict">—</div>
+          <div class="bar" style="width:280px"><i id="r-bar" style="width:0"></i></div>
+          <div class="mono" style="font-size:11px;color:var(--dim);margin-top:8px" id="r-thresh"></div>
+        </div>
+        <div style="flex:1;min-width:280px;height:250px"><canvas id="c-radar"></canvas></div>
+      </div>
+      <div class="note" id="r-note"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- EVIDENCE -->
+<section id="evidence"><div class="wrap">
+  <div class="sec-head"><h2>What the model weighs</h2>
+    <p>Two independent explainability methods, computed on held-out respondents.</p></div>
+  <div class="grid2">
+    <div class="card"><h3>SHAP importance</h3><div class="sub">Mean absolute contribution per feature</div>
+      <div class="chart tall"><canvas id="c-shap"></canvas></div></div>
+    <div class="card"><h3>Permutation importance</h3><div class="sub">Drop in ROC-AUC when a feature is shuffled</div>
+      <div class="chart tall"><canvas id="c-perm"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:22px"><h3>Full regression output</h3>
+    <div class="sub">Standardised predictors, ordinal logistic regression</div>
+    <div style="overflow-x:auto"><table id="t-odds"><thead><tr>
+      <th>Variable</th><th style="text-align:right">OR</th><th style="text-align:right">95% CI</th>
+      <th style="text-align:right">z</th><th style="text-align:right">p</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+</div></section>
+
+<!-- MODELS -->
+<section id="models"><div class="wrap">
+  <div class="sec-head"><h2>Model comparison</h2>
+    <p>Every algorithm is scored against an explicit no-skill baseline, using repeated
+      stratified cross-validation and ranked by ROC-AUC rather than accuracy.</p></div>
+  <div class="grid2">
+    <div class="card"><h3>Attitudinal survey data</h3><div class="sub">Gen Z respondents, measured constructs</div>
+      <div class="chart"><canvas id="c-m2"></canvas></div></div>
+    <div class="card"><h3>Behavioural platform data</h3><div class="sub">Gen Z proxy cohort, 64,573 interactions</div>
+      <div class="chart"><canvas id="c-m1"></canvas></div></div>
+  </div>
+  <div class="note">Survey data with measured constructs outperforms a hundred thousand rows of
+    platform behaviour, because credibility and trust exist in one source and not the other.
+    That contrast is the study's methodological finding.</div>
+</div></section>
+
+<!-- SEGMENTS -->
+<section id="segments"><div class="wrap">
+  <div class="sec-head"><h2>Behavioural segments</h2>
+    <p>K-Means on standardised construct scores.</p></div>
+  <div class="grid2">
+    <div class="card"><h3>Construct profile by segment</h3><div class="sub">Mean score per construct</div>
+      <div class="chart tall"><canvas id="c-seg"></canvas></div></div>
+    <div id="personas" style="display:grid;gap:16px"></div>
+  </div>
+  <div class="note" id="sil-note"></div>
+</div></section>
+
+<!-- METHOD -->
+<section id="method" style="border:none"><div class="wrap">
+  <div class="sec-head"><h2>Method</h2></div>
+  <div class="grid3">
+    <div class="card"><svg class="icon" style="color:var(--cred);width:24px;height:24px"><use href="#book"/></svg>
+      <h3 style="margin-top:14px">Data</h3>
+      <p style="color:var(--muted);font-size:13.5px">Attitudinal survey of 520 respondents
+        (308 Gen Z), CC BY 4.0, with a published codebook and instrument. Paired with 64,573
+        Gen Z platform interactions for behavioural triangulation.</p></div>
+    <div class="card"><svg class="icon" style="color:var(--trust);width:24px;height:24px"><use href="#chart"/></svg>
+      <h3 style="margin-top:14px">Analysis</h3>
+      <p style="color:var(--muted);font-size:13.5px">Proportional-odds ordinal logistic
+        regression for inference, nested likelihood-ratio tests for the credibility contrast,
+        and tuned supervised models with threshold calibration for prediction.</p></div>
+    <div class="card"><svg class="icon" style="color:var(--pop);width:24px;height:24px"><use href="#grid"/></svg>
+      <h3 style="margin-top:14px">Limits</h3>
+      <p style="color:var(--muted);font-size:13.5px">Single-market sample, three-point response
+        scales, and self-reported intention rather than observed purchase. The study is
+        explanatory; predictive accuracy is adequate, not the claim.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  MSc dissertation artefact · A Data-Driven Analysis of Gen Z Purchasing Behaviour in Social
+  Commerce Platforms <span class="mono">Data in Brief</span> 57:111045, CC BY 4.0
+</div></footer>
+
+<script>
+const D = {{ D|tojson }};
+const C = {cred:'#5B8FF9',pop:'#F6BD16',trust:'#9270CA',engage:'#5AD8A6',
+           content:'#FF9D4D',neutral:'#8494B4',pos:'#4ECDC4',neg:'#FF6B6B',
+           text:'#E7EDF9',muted:'#8494B4',line:'rgba(255,255,255,.08)'};
+const fmtP = p => p==null ? '—' : (p<1e-4 ? 'p < 0.0001' : 'p = '+Number(p).toFixed(4));
+
+/* ── Three.js hero: credibility coheres, popularity disperses ── */
+(function(){
+  const el=document.getElementById('stage');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,1000); cam.position.z=52;
+  const rend=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  rend.setPixelRatio(Math.min(devicePixelRatio,2));
+  rend.setSize(innerWidth,innerHeight); el.appendChild(rend.domElement);
+
+  function field(n,color,spread,size){
+    const g=new THREE.BufferGeometry(), p=new Float32Array(n*3), seed=[];
+    for(let i=0;i<n;i++){
+      const r=spread*Math.cbrt(Math.random()), t=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1);
+      p[i*3]=r*Math.sin(ph)*Math.cos(t); p[i*3+1]=r*Math.sin(ph)*Math.sin(t); p[i*3+2]=r*Math.cos(ph);
+      seed.push(Math.random());
+    }
+    g.setAttribute('position',new THREE.BufferAttribute(p,3));
+    const m=new THREE.PointsMaterial({color:color,size:size,transparent:true,opacity:.8,
+      blending:THREE.AdditiveBlending,depthWrite:false});
+    const pts=new THREE.Points(g,m); pts.userData={seed,base:p.slice()}; return pts;
+  }
+
+  const credField=field(1400,0x5B8FF9,11,.42);
+  const popField =field(1400,0xF6BD16,26,.30);
+  credField.position.x=-15; popField.position.x=17;
+  scene.add(credField,popField);
+
+  const halo=new THREE.Mesh(new THREE.SphereGeometry(4.2,32,32),
+    new THREE.MeshBasicMaterial({color:0x5B8FF9,transparent:true,opacity:.07}));
+  halo.position.x=-15; scene.add(halo);
+
+  let t=0;
+  function frame(){
+    t+=.0045;
+    credField.rotation.y=t*.9; credField.rotation.x=Math.sin(t*.6)*.18;
+    popField.rotation.y=-t*.5;
+    const pos=popField.geometry.attributes.position, base=popField.userData.base, sd=popField.userData.seed;
+    for(let i=0;i<sd.length;i++){
+      const k=1+Math.sin(t*.8+sd[i]*6.28)*.34+sd[i]*.12;
+      pos.array[i*3]=base[i*3]*k; pos.array[i*3+1]=base[i*3+1]*k; pos.array[i*3+2]=base[i*3+2]*k;
+    }
+    pos.needsUpdate=true;
+    popField.material.opacity=.34+Math.sin(t*.8)*.14;
+    halo.scale.setScalar(1+Math.sin(t*1.3)*.06);
+    rend.render(scene,cam);
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  frame();
+  addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
+    rend.setSize(innerWidth,innerHeight)});
+})();
+
+/* ── Chart defaults ── */
+Chart.defaults.color=C.muted; Chart.defaults.borderColor=C.line;
+Chart.defaults.font.family="'Inter',sans-serif"; Chart.defaults.font.size=11;
+const noLegend={plugins:{legend:{display:false}}};
+const grid={grid:{color:C.line},ticks:{color:C.muted}};
+
+/* ── Headline numbers ── */
+(function(){
+  const h=D.head, m=D.metrics||{};
+  const set=(id,v)=>document.getElementById(id).textContent=v;
+  if(h.cred){ set('s-or',h.cred.or.toFixed(2)); set('v-cred',h.cred.or.toFixed(2));
+    document.getElementById('v-cred-m').textContent=
+      `95% CI ${h.cred.lo.toFixed(2)}–${h.cred.hi.toFixed(2)} · ${fmtP(h.cred.p)}`; }
+  if(h.pop){ set('s-pop',h.pop.or.toFixed(2)); set('v-pop',h.pop.or.toFixed(2));
+    document.getElementById('v-pop-m').textContent=
+      `95% CI ${h.pop.lo.toFixed(2)}–${h.pop.hi.toFixed(2)} · ${fmtP(h.pop.p)}`; }
+  const auc=(m.holdout||{}).ROC_AUC ?? (D.cmp2[0]||{}).ROC_AUC;
+  if(auc) set('s-auc',Number(auc).toFixed(3));
+  if(m.ordinal_pseudo_r2) set('s-r2',Number(m.ordinal_pseudo_r2).toFixed(3));
+})();
+
+/* ── Nested LR chart ── */
+if(D.lr.length) new Chart('c-lr',{type:'bar',data:{
+  labels:D.lr.map(r=>r.Test.replace(' | ','\n| ')),
+  datasets:[{data:D.lr.map(r=>r.LR_statistic),
+    backgroundColor:D.lr.map(r=>r.Significant==='YES'?C.cred:C.pop),
+    borderRadius:5,barThickness:26}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,...noLegend,
+    scales:{x:{...grid,title:{display:true,text:'Likelihood-ratio statistic (critical value 3.84)'}},
+            y:{...grid,ticks:{color:C.muted,font:{size:10}}}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>
+      `LR = ${c.raw.toFixed(2)} · ${fmtP(D.lr[c.dataIndex].p_value)}`}}}}});
+
+/* ── Odds ratio chart ── */
+if(D.odds.length){
+  const o=[...D.odds].sort((a,b)=>a.OR-b.OR);
+  const col=v=>({'Influencer Credibility':C.cred,'Popularity / Exposure':C.pop,
+    'Consumer Trust':C.trust,'Engagement Intensity':C.engage}[v]) || (o.find(r=>r.Variable===v).p<0.05?C.content:'#3D4A66');
+  new Chart('c-odds',{type:'bar',data:{labels:o.map(r=>r.Variable),
+    datasets:[{data:o.map(r=>r.OR),backgroundColor:o.map(r=>col(r.Variable)),
+      borderRadius:5,barThickness:13}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,...noLegend,
+      scales:{x:{...grid,type:'logarithmic',title:{display:true,text:'Odds ratio (log scale)'}},
+              y:{...grid,ticks:{font:{size:10}}}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{
+        const r=o[c.dataIndex];
+        return [`OR ${r.OR.toFixed(3)}`,`CI ${r.CI_low.toFixed(2)}–${r.CI_high.toFixed(2)}`,fmtP(r.p)];}}}}}});
+}
+
+/* ── SHAP + permutation ── */
+function hbar(id,labels,values,colour,axis){
+  new Chart(id,{type:'bar',data:{labels,datasets:[{data:values,
+    backgroundColor:colour,borderRadius:4,barThickness:13}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,...noLegend,
+      scales:{x:{...grid,title:{display:true,text:axis}},y:{...grid,ticks:{font:{size:10}}}}}});
+}
+if(D.shap.length){
+  const s=[...D.shap].sort((a,b)=>a.MeanAbsSHAP-b.MeanAbsSHAP);
+  hbar('c-shap',s.map(r=>r.Feature),s.map(r=>r.MeanAbsSHAP),C.cred,'Mean |SHAP value|');
+}
+if(D.perm.length){
+  const p=[...D.perm].sort((a,b)=>a.Importance-b.Importance);
+  hbar('c-perm',p.map(r=>r.Feature),p.map(r=>r.Importance),C.trust,'Decrease in ROC-AUC');
+}
+
+/* ── Odds table ── */
+(function(){
+  const tb=document.querySelector('#t-odds tbody');
+  D.odds.forEach(r=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${r.Variable}</td><td class="n">${r.OR.toFixed(3)}</td>
+      <td class="n">${r.CI_low.toFixed(2)} – ${r.CI_high.toFixed(2)}</td>
+      <td class="n">${r.z.toFixed(2)}</td><td class="n">${r.p<1e-4?'<0.0001':r.p.toFixed(4)}</td>
+      <td><span class="pill ${r.p<0.05?'yes':'no'}">${r.p<0.05?'significant':'n.s.'}</span></td>`;
+    tb.appendChild(tr);
+  });
+})();
+
+/* ── Model comparison ── */
+function modelChart(id,rows){
+  if(!rows.length) return;
+  const r=[...rows].sort((a,b)=>a.ROC_AUC-b.ROC_AUC);
+  new Chart(id,{type:'bar',data:{labels:r.map(x=>x.Model),
+    datasets:[{data:r.map(x=>x.ROC_AUC),
+      backgroundColor:r.map(x=>/Dummy|Baseline/i.test(x.Model)?'#3D4A66':
+        (x.ROC_AUC===Math.max(...r.map(y=>y.ROC_AUC))?C.pos:C.cred)),
+      borderRadius:5,barThickness:16}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,...noLegend,
+      scales:{x:{...grid,min:.45,title:{display:true,text:'ROC-AUC'}},y:{...grid,ticks:{font:{size:10}}}}}});
+}
+modelChart('c-m2',D.cmp2); modelChart('c-m1',D.cmp1);
+
+/* ── Segments ── */
+(function(){
+  if(!D.segments.length) return;
+  const keys=['credibility','popularity','trust','engagement','content'];
+  const nice=['Credibility','Popularity','Trust','Engagement','Content'];
+  const cols=[C.cred,C.engage,C.trust,C.content,C.pop];
+  new Chart('c-seg',{type:'radar',data:{labels:nice,
+    datasets:D.segments.map((s,i)=>({label:s.persona,data:keys.map(k=>s[k]),
+      borderColor:cols[i%cols.length],backgroundColor:cols[i%cols.length]+'22',
+      pointBackgroundColor:cols[i%cols.length],borderWidth:2}))},
+    options:{responsive:true,maintainAspectRatio:false,
+      scales:{r:{angleLines:{color:C.line},grid:{color:C.line},
+        pointLabels:{color:C.muted,font:{size:11}},ticks:{display:false},min:0}},
+      plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}}}});
+
+  const host=document.getElementById('personas');
+  D.segments.forEach((s,i)=>{
+    const d=document.createElement('div'); d.className='persona';
+    d.innerHTML=`<div class="n">SEGMENT ${s.id} · n = ${s.n}</div>
+      <h3 style="color:${cols[i%cols.length]}">${s.persona}</h3>
+      <div class="kv"><span>Positive response</span><b>${s.positive}%</b></div>
+      <div class="kv"><span>Credibility</span><b>${s.credibility}</b></div>
+      <div class="kv"><span>Popularity</span><b>${s.popularity}</b></div>
+      <div class="kv"><span>Engagement</span><b>${s.engagement}</b></div>`;
+    host.appendChild(d);
+  });
+  const sil=(D.metrics.segments||{}).silhouette;
+  if(sil!=null) document.getElementById('sil-note').textContent=
+    `Silhouette score ${Number(sil).toFixed(3)}. Separation between segments is weak, indicating a `+
+    `relatively homogeneous Gen Z sample on these constructs rather than distinct behavioural groups. `+
+    `Reported as found.`;
+})();
+
+/* ── Form ── */
+(function(){
+  if(!D.ok){ document.getElementById('warn').innerHTML=
+    `<div class="warn">Model files are not loaded, so the analyser is unavailable.
+     ${D.errors.join(' · ')}</div>`; }
+  const f=document.getElementById('form');
+  D.groups.forEach((g,gi)=>{
+    const det=document.createElement('details'); det.className='fgroup'; det.open=gi<2;
+    const col=`var(--${g.accent})`;
+    det.innerHTML=`<summary>
+      <span class="chip" style="background:${g.accent==='neutral'?'rgba(132,148,180,.15)':col+'22'};color:${col}">
+        <svg class="icon"><use href="#${g.icon}"/></svg></span>
+      <span>${g.title}</span><span class="blurb">${g.blurb}</span></summary>
+      <div class="fields"></div>`;
+    const box=det.querySelector('.fields');
+    g.fields.forEach(([name,label,opts])=>{
+      const row=document.createElement('div'); row.className='field';
+      const dv=D.defaults[name];
+      let ctrl;
+      if(opts.length<=3){
+        ctrl=`<div class="seg">`+opts.map(([v,t])=>
+          `<input type="radio" name="${name}" id="${name}_${v}" value="${v}" ${v==dv?'checked':''}>
+           <label for="${name}_${v}">${t}</label>`).join('')+`</div>`;
+      } else {
+        ctrl=`<select name="${name}">`+opts.map(([v,t])=>
+          `<option value="${v}" ${v==dv?'selected':''}>${t}</option>`).join('')+`</select>`;
+      }
+      row.innerHTML=`<label>${label}</label>${ctrl}`;
+      box.appendChild(row);
+    });
+    f.appendChild(det);
+  });
+
+  document.getElementById('go').addEventListener('click',async e=>{
+    e.preventDefault();
+    const body={};
+    new FormData(f).forEach((v,k)=>body[k]=Number(v));
+    const btn=e.target; btn.textContent='Predicting…';
+    try{
+      const res=await fetch('/api/predict',{method:'POST',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      const r=await res.json();
+      if(r.error) throw new Error(r.error);
+      show(r);
+    }catch(err){
+      document.getElementById('warn').innerHTML=`<div class="warn">${err.message}</div>`;
+    }
+    btn.innerHTML='Predict response <svg class="icon"><use href="#arrow"/></svg>';
+  });
+
+  let radar;
+  function show(r){
+    const box=document.getElementById('result'); box.classList.add('on');
+    const colour=r.label?C.pos:C.neg;
+    document.getElementById('r-prob').textContent=r.probability+'%';
+    document.getElementById('r-prob').style.color=colour;
+    document.getElementById('r-verdict').textContent=r.verdict;
+    document.getElementById('r-thresh').textContent=
+      `decision threshold ${r.threshold}% · calibrated on out-of-fold probabilities`;
+    const bar=document.getElementById('r-bar');
+    bar.style.background=colour; requestAnimationFrame(()=>bar.style.width=r.probability+'%');
+    const gap=r.credibility_gap;
+    document.getElementById('r-note').innerHTML=
+      `Credibility minus popularity for this profile is <b class="mono">${gap>0?'+':''}${gap}</b>. `+
+      (gap>0?`Expertise cues outweigh reach cues — the pattern the model rewards.`
+            :`Reach cues outweigh expertise cues, which the model treats as uninformative.`)+
+      (r.segment_name?` Closest segment: <b>${r.segment_name}</b>.`:'');
+    if(radar) radar.destroy();
+    radar=new Chart('c-radar',{type:'radar',data:{labels:r.radar.labels,
+      datasets:[{data:r.radar.values,borderColor:C.cred,backgroundColor:'rgba(91,143,249,.18)',
+        pointBackgroundColor:C.cred,borderWidth:2}]},
+      options:{responsive:true,maintainAspectRatio:false,...noLegend,
+        scales:{r:{min:0,max:3,angleLines:{color:C.line},grid:{color:C.line},
+          pointLabels:{color:C.muted,font:{size:11}},ticks:{display:false}}}}});
+    box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+})();
+
+/* ── Nav highlight ── */
+(function(){
+  const links=[...document.querySelectorAll('nav .links a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll',()=>{
+    const y=scrollY+120; let cur=0;
+    secs.forEach((s,i)=>{ if(s && s.offsetTop<=y) cur=i; });
+    links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+  },{passive:true});
+})();
+</script>
+</body>
+</html>

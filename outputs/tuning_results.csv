@@ -1,0 +1,5 @@
+Model,Best_ROC_AUC,Best_Params
+Logistic Regression,0.7382515114196149,{'m__C': 0.05}
+Random Forest,0.7558604829078968,"{'m__max_features': 'sqrt', 'm__min_samples_leaf': 5, 'm__n_estimators': 600}"
+Extra Trees,0.7528208501268845,"{'m__max_features': 'sqrt', 'm__min_samples_leaf': 5, 'm__n_estimators': 600}"
+SVM (RBF),0.7480794708165399,"{'m__C': 0.5, 'm__gamma': 0.03}"

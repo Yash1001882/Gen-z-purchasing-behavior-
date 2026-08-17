@@ -1,0 +1,15 @@
+Attribute,D1 — Behavioural,D2 — Attitudinal
+Unit of analysis,User-item interaction,Survey respondent
+Sample size,"100,000",520
+Gen Z subsample,"64,573",308
+Gen Z identification,Age proxy (18-29),Labelled age bands
+Licence,Unstated,CC BY 4.0
+Documentation,None (self-authored),Codebook + instrument
+Engagement construct,Yes (5 items),Yes (6 items)
+Credibility construct,No,Yes (2 items)
+Trust construct,No,Yes (6 items)
+Outcome variable,Binary purchase,Ordinal impact (1-3)
+Max |r| with outcome,0.0922,0.3981
+Answers RQ1,Partial,Yes
+Answers RQ2,No,Yes
+Answers RQ3,Yes,Yes

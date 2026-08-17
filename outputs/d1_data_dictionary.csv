@@ -1,0 +1,33 @@
+Variable,Construct_Group,Description
+user_id,Identifier,Anonymised shopper ID
+item_id,Identifier,Anonymised product ID
+age,Demographic,Shopper age in years
+gender,Demographic,Binary gender code
+user_level,Demographic,Platform loyalty tier
+purchase_freq,Behavioural,Historic purchase frequency
+total_spend,Behavioural,Cumulative spend
+register_days,Behavioural,Account tenure in days
+follow_num,Social,Accounts the shopper follows
+fans_num,Social,Shopper's own follower count
+price,Product,Item listing price
+discount_rate,Product,Applied discount proportion
+category,Product,Product category
+title_length,Content,Character length of listing title
+title_emo_score,Content,Emotional valence of title
+img_count,Content,Number of product images
+has_video,Content,Video present on listing
+like_num,Engagement,Likes on the product post
+comment_num,Engagement,Comments on the product post
+share_num,Engagement,Shares of the product post
+collect_num,Engagement,Saves / wishlist adds
+is_follow_author,Social,Shopper follows the content author
+add2cart,Funnel,Item added to cart
+coupon_received,Promotion,Coupon issued
+coupon_used,Promotion,Coupon redeemed
+pv_count,Engagement,Page views of the listing
+last_click_gap,Behavioural,Time since previous click
+interaction_rate,Engagement,Derived interaction ratio (provenance undocumented)
+purchase_intent,Derived,Platform-supplied intent score (provenance undocumented)
+freshness_score,Content,Listing recency score
+social_influence,Derived,Platform-supplied influence score (provenance undocumented)
+label,Target,Purchase occurred (1) or not (0)

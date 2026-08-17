@@ -1,0 +1,63 @@
+{
+  "measurement_model": {
+    "engagement_active": [
+      "formative",
+      "retained as index"
+    ],
+    "engagement_passive": [
+      "formative",
+      "index NOT retained \u2014 items entered individually"
+    ],
+    "credibility": [
+      "formative",
+      "retained as index + item-level robustness check"
+    ],
+    "popularity": [
+      "formative",
+      "retained as index + item-level robustness check"
+    ],
+    "trust_barriers": [
+      "formative",
+      "retained as index"
+    ]
+  },
+  "features": {
+    "composite": [
+      "engagement_index",
+      "engagement_active",
+      "credibility",
+      "popularity",
+      "consumer_trust",
+      "platform_count",
+      "Monthly_Online_Shopping",
+      "Daily_H_Using_Phone",
+      "Gender",
+      "Education",
+      "Monthly_Income"
+    ],
+    "item_level": [
+      "Post_Comments",
+      "Share_ad",
+      "Look_For_More_Info",
+      "Take_Glance",
+      "Check_Ad",
+      "Ignore_ad",
+      "Ad_ndorsers_specialized",
+      "SM_Influencers_Recommendations",
+      "Ad_Endorsers_Not_Specialized",
+      "Repeated_Exposure",
+      "SM_Marketing_Campaigns",
+      "SM_Users_Recommendations",
+      "Lack_Reviews",
+      "Unavailability_COD",
+      "Hard_Return_Service",
+      "Shipping_Cost",
+      "Delivery_Time",
+      "Monthly_Online_Shopping",
+      "Daily_H_Using_Phone",
+      "Gender",
+      "Education",
+      "Monthly_Income"
+    ]
+  }
+}

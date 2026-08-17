@@ -1,0 +1,27 @@
+Feature,VIF,Spec
+Influencer Credibility,1.4135470068189895,composite
+Ad Content Appeal,1.3253393315780082,composite
+Popularity / Exposure,1.2821232689164426,composite
+Persuasive Language,1.26066763135212,composite
+Consumer Trust,1.2281989119679522,composite
+Language Fit,1.2106405613338271,composite
+Engagement Intensity,1.1811350458424115,composite
+Platform Breadth,1.1357707956989829,composite
+Shopping Frequency,1.0899558996736058,composite
+Gender,1.0622114691170321,composite
+Education,1.0540508652500689,composite
+Daily Phone Hours,1.0492261606564535,composite
+Influencer Credibility,1.4192256161560204,decomposed
+Popularity / Exposure,1.3679526177300259,decomposed
+Ad Content Appeal,1.3306168032333274,decomposed
+Persuasive Language,1.278569534327299,decomposed
+Active Engagement,1.2199116426556917,decomposed
+Language Fit,1.2138852051289712,decomposed
+eWOM Trust,1.210559041179913,decomposed
+Passive Engagement,1.1581086614083855,decomposed
+Platform Assurance,1.1310797033234332,decomposed
+Platform Breadth,1.1272349427371398,decomposed
+Shopping Frequency,1.097427649313035,decomposed
+Gender,1.0672256418517692,decomposed
+Education,1.0586851758721372,decomposed
+Daily Phone Hours,1.0519949220277287,decomposed

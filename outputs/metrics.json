@@ -1,0 +1,193 @@
+{
+  "best_model": "Random Forest",
+  "threshold": 0.44,
+  "holdout": {
+    "Accuracy": 0.6623376623376623,
+    "Precision": 0.6136363636363636,
+    "Recall": 0.75,
+    "F1": 0.675,
+    "ROC_AUC": 0.7289972899728997,
+    "Avg_Precision": 0.7381598726741293
+  },
+  "cv_d2": [
+    {
+      "Model": "Random Forest",
+      "Accuracy": 0.6845161290322581,
+      "Precision": 0.6761962834131343,
+      "Recall": 0.6281773399014778,
+      "F1": 0.6484015483936797,
+      "ROC_AUC": 0.760103000447828,
+      "AUC_SD": 0.04878025650934129,
+      "F1_SD": 0.07045360060239336,
+      "AUC_Lift": 0.2601
+    },
+    {
+      "Model": "Soft Voting Ensemble",
+      "Accuracy": 0.6929772607086196,
+      "Precision": 0.6762984437262809,
+      "Recall": 0.6641871921182266,
+      "F1": 0.6678661321602526,
+      "ROC_AUC": 0.7566043439319301,
+      "AUC_SD": 0.05047430171402318,
+      "F1_SD": 0.049972176009123376,
+      "AUC_Lift": 0.2566
+    },
+    {
+      "Model": "Extra Trees",
+      "Accuracy": 0.6903966155473296,
+      "Precision": 0.6786798976198202,
+      "Recall": 0.6433990147783252,
+      "F1": 0.6586862215843761,
+      "ROC_AUC": 0.753763434841021,
+      "AUC_SD": 0.05026205193433686,
+      "F1_SD": 0.06218049137380329,
+      "AUC_Lift": 0.2538
+    },
+    {
+      "Model": "SVM (RBF)",
+      "Accuracy": 0.6800317292437864,
+      "Precision": 0.647196446560171,
+      "Recall": 0.7044827586206895,
+      "F1": 0.6723339076231869,
+      "ROC_AUC": 0.7443821839080459,
+      "AUC_SD": 0.05744398207096354,
+      "F1_SD": 0.06437192653378376,
+      "AUC_Lift": 0.2444
+    },
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.6832575356953993,
+      "Precision": 0.6622643569227127,
+      "Recall": 0.6626108374384236,
+      "F1": 0.6606871532261762,
+      "ROC_AUC": 0.7412134273772204,
+      "AUC_SD": 0.048571785675083974,
+      "F1_SD": 0.053058627379056096,
+      "AUC_Lift": 0.2412
+    },
+    {
+      "Model": "Gaussian Naive Bayes",
+      "Accuracy": 0.6663670015864622,
+      "Precision": 0.6396479501631893,
+      "Recall": 0.629655172413793,
+      "F1": 0.6284850537330445,
+      "ROC_AUC": 0.7309982833258697,
+      "AUC_SD": 0.05511414395766838,
+      "F1_SD": 0.12916150450128555,
+      "AUC_Lift": 0.231
+    },
+    {
+      "Model": "Decision Tree",
+      "Accuracy": 0.6533157059756742,
+      "Precision": 0.6311543896867623,
+      "Recall": 0.6503940886699507,
+      "F1": 0.6366597641771462,
+      "ROC_AUC": 0.7069061613673682,
+      "AUC_SD": 0.0567292977341851,
+      "F1_SD": 0.05426817807012507,
+      "AUC_Lift": 0.2069
+    },
+    {
+      "Model": "K-Nearest Neighbours",
+      "Accuracy": 0.6319936541512426,
+      "Precision": 0.6420090928601936,
+      "Recall": 0.4893103448275863,
+      "F1": 0.5488014205277503,
+      "ROC_AUC": 0.7017336542767577,
+      "AUC_SD": 0.06649057357852046,
+      "F1_SD": 0.08797788977611168,
+      "AUC_Lift": 0.2017
+    },
+    {
+      "Model": "HistGradientBoosting",
+      "Accuracy": 0.6378741406663141,
+      "Precision": 0.6153356218854484,
+      "Recall": 0.6058128078817734,
+      "F1": 0.6083140831029226,
+      "ROC_AUC": 0.6982042095835199,
+      "AUC_SD": 0.05694088446954608,
+      "F1_SD": 0.07150922168348059,
+      "AUC_Lift": 0.1982
+    },
+    {
+      "Model": "Baseline (Dummy)",
+      "Accuracy": 0.5324695928080381,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1": 0.0,
+      "ROC_AUC": 0.5,
+      "AUC_SD": 0.0,
+      "F1_SD": 0.0,
+      "AUC_Lift": 0.0
+    }
+  ],
+  "cv_d1": [
+    {
+      "Model": "HistGradientBoosting",
+      "Accuracy": 0.6171,
+      "F1": 0.5150127149769659,
+      "ROC_AUC": 0.6540036076981279
+    },
+    {
+      "Model": "Random Forest",
+      "Accuracy": 0.61555,
+      "F1": 0.517323653836404,
+      "ROC_AUC": 0.6505763648622752
+    },
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.6167,
+      "F1": 0.49652334870098314,
+      "ROC_AUC": 0.6445825658655477
+    },
+    {
+      "Model": "Baseline (Dummy)",
+      "Accuracy": 0.55355,
+      "F1": 0.0,
+      "ROC_AUC": 0.5
+    }
+  ],
+  "ordinal_pseudo_r2": 0.16164724884085557,
+  "nested_lr": [
+    {
+      "Test": "Popularity | Controls",
+      "LR_statistic": 0.3551,
+      "df": 1,
+      "p_value": 0.5512510857929953,
+      "Significant": "NO",
+      "Delta_pseudoR2": 0.0005
+    },
+    {
+      "Test": "Credibility | Controls",
+      "LR_statistic": 16.2152,
+      "df": 1,
+      "p_value": 5.653809874610691e-05,
+      "Significant": "YES",
+      "Delta_pseudoR2": 0.0249
+    },
+    {
+      "Test": "Credibility | Controls + Popularity",
+      "LR_statistic": 16.2297,
+      "df": 1,
+      "p_value": 5.6106735934655766e-05,
+      "Significant": "YES",
+      "Delta_pseudoR2": 0.0249
+    },
+    {
+      "Test": "Popularity | Controls + Credibility",
+      "LR_statistic": 0.3696,
+      "df": 1,
+      "p_value": 0.5432276968080422,
+      "Significant": "NO",
+      "Delta_pseudoR2": 0.0006
+    }
+  ],
+  "segments": {
+    "k": 2,
+    "silhouette": 0.15833379674281747,
+    "personas": {
+      "0": "Disengaged Browsers",
+      "1": "Engaged Credibility-Seekers"
+    }
+  }
+}

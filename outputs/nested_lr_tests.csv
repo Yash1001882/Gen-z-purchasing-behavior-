@@ -1,0 +1,5 @@
+Test,LR_statistic,df,p_value,Significant,Delta_pseudoR2
+Popularity | Controls,0.3551,1,0.5512510857929953,NO,0.0005
+Credibility | Controls,16.2152,1,5.653809874610691e-05,YES,0.0249
+Credibility | Controls + Popularity,16.2297,1,5.6106735934655766e-05,YES,0.0249
+Popularity | Controls + Credibility,0.3696,1,0.5432276968080422,NO,0.0006

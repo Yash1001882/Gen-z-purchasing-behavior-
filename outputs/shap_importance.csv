@@ -1,0 +1,35 @@
+Feature,Raw,MeanAbsSHAP,Construct
+Specialised Endorser,Ad_ndorsers_specialized,0.05739604315272673,Influencer Credibility
+Influencer Recommendation,SM_Influencers_Recommendations,0.11345662541118141,Influencer Credibility
+Non-Specialised Endorser,Ad_Endorsers_Not_Specialized,0.013697616638475218,Popularity / Exposure
+Repeated Exposure,Repeated_Exposure,0.007415666557754321,Popularity / Exposure
+Marketing Campaign,SM_Marketing_Campaigns,0.0023808168876296365,Popularity / Exposure
+Lack of Reviews,Lack_Reviews,0.004945535299444559,Consumer Trust
+No Cash on Delivery,Unavailability_COD,0.007926121221235045,Consumer Trust
+Hard Returns,Hard_Return_Service,0.01222224837225257,Consumer Trust
+Shipping Cost,Shipping_Cost,0.00458118467776958,Consumer Trust
+Delivery Time,Delivery_Time,0.006160921064082572,Consumer Trust
+User Recommendation,SM_Users_Recommendations,0.01943702335274026,Consumer Trust
+Post Comments,Post_Comments,4.619709049552712e-05,Engagement
+Share Ad,Share_ad,0.001100102814697423,Engagement
+Seek Information,Look_For_More_Info,0.010661386781251874,Engagement
+Take Glance,Take_Glance,0.007982010504192496,Engagement
+Check Ad,Check_Ad,0.002876095472430581,Engagement
+Ignore Ad,Ignore_ad,0.0075222257406328446,Engagement
+Product Features,Product_Features,0.05839556490822503,Ad Content & Language
+Product Results,Using_product_Results,0.041019805505531914,Ad Content & Language
+Comparisons,Compared_with_Alternatives,0.01968284257033489,Ad Content & Language
+Price Information,Product_Price,0.0011171444054845488,Ad Content & Language
+Offer Phrasing,Offers_Phrases,0.007132456374163526,Ad Content & Language
+Scarcity Phrasing,Scarcity_phrases,0.03914926678498516,Ad Content & Language
+English Ads,English,0.005538475313040158,Ad Content & Language
+Standard Arabic Ads,Standard_Arabic,0.02617081626745699,Ad Content & Language
+Local Dialect Ads,Local_Dialect,0.019616535971331284,Ad Content & Language
+Shopping Frequency,Monthly_Online_Shopping,0.0017653697311011479,Demographics
+Daily Phone Hours,Daily_H_Using_Phone,0.004219155600173434,Demographics
+Gender,Gender,0.010706597287669387,Demographics
+Education,Education,0.003950677278284966,Demographics
+Monthly Income,Monthly_Income,0.0012901745468095775,Demographics
+Marital Status,Marital_status,0.002812842005848806,Demographics
+Number of Children,Number_of_children,0.0008874526287249373,Demographics
+Location,Location,0.008088975990608142,Demographics

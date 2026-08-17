@@ -1,0 +1,144 @@
+{
+  "d1": {
+    "rows": 64573,
+    "cols": 39,
+    "target": "label",
+    "positive_rate": 0.4501,
+    "genz_definition": "age 18-29 (PROXY, not verified cohort)",
+    "engagement_items": [
+      "like_num",
+      "comment_num",
+      "share_num",
+      "collect_num",
+      "pv_count"
+    ],
+    "excluded_undocumented": [
+      "interaction_rate",
+      "purchase_intent",
+      "social_influence"
+    ],
+    "outlier_method": "winsorisation at 1st/99th percentile, continuous columns only",
+    "rows_deleted": 0,
+    "decile_lift_pp": 9.49
+  },
+  "d2": {
+    "genz_rows": 308,
+    "millennial_rows": 212,
+    "cols": 62,
+    "target_ordinal": "DM_Impact",
+    "target_binary": "dm_positive",
+    "genz_definition": "Age bands 1-2 (LABELLED by instrument)",
+    "constructs": [
+      "engagement_index",
+      "engagement_active",
+      "engagement_passive",
+      "credibility",
+      "popularity",
+      "consumer_trust",
+      "platform_trust",
+      "trust_ewom",
+      "credibility_gap"
+    ],
+    "credibility_mean": 1.9805,
+    "popularity_mean": 1.5043,
+    "wilcoxon_p": 7.171305492731627e-24
+  },
+  "measurement_model": {
+    "engagement_active": [
+      "formative",
+      "retained as index"
+    ],
+    "engagement_passive": [
+      "formative",
+      "index NOT retained \u2014 items entered individually"
+    ],
+    "credibility": [
+      "formative",
+      "retained as index + item-level robustness check"
+    ],
+    "popularity": [
+      "formative",
+      "retained as index + item-level robustness check"
+    ],
+    "trust_barriers": [
+      "formative",
+      "retained as index"
+    ]
+  },
+  "reliability": [
+    {
+      "Construct": "engagement_active",
+      "k_items": 3,
+      "Cronbach_alpha": 0.526,
+      "Spearman_Brown": NaN,
+      "Mean_inter_item_r": 0.295
+    },
+    {
+      "Construct": "engagement_passive",
+      "k_items": 2,
+      "Cronbach_alpha": 0.189,
+      "Spearman_Brown": 0.207,
+      "Mean_inter_item_r": 0.116
+    },
+    {
+      "Construct": "credibility",
+      "k_items": 2,
+      "Cronbach_alpha": 0.366,
+      "Spearman_Brown": 0.367,
+      "Mean_inter_item_r": 0.224
+    },
+    {
+      "Construct": "popularity",
+      "k_items": 3,
+      "Cronbach_alpha": 0.539,
+      "Spearman_Brown": NaN,
+      "Mean_inter_item_r": 0.292
+    },
+    {
+      "Construct": "trust_barriers",
+      "k_items": 5,
+      "Cronbach_alpha": 0.593,
+      "Spearman_Brown": NaN,
+      "Mean_inter_item_r": 0.243
+    }
+  ],
+  "model_features": {
+    "composite": [
+      "engagement_index",
+      "engagement_active",
+      "credibility",
+      "popularity",
+      "consumer_trust",
+      "platform_count",
+      "Monthly_Online_Shopping",
+      "Daily_H_Using_Phone",
+      "Gender",
+      "Education",
+      "Monthly_Income"
+    ],
+    "item_level": [
+      "Post_Comments",
+      "Share_ad",
+      "Look_For_More_Info",
+      "Take_Glance",
+      "Check_Ad",
+      "Ignore_ad",
+      "Ad_ndorsers_specialized",
+      "SM_Influencers_Recommendations",
+      "Ad_Endorsers_Not_Specialized",
+      "Repeated_Exposure",
+      "SM_Marketing_Campaigns",
+      "SM_Users_Recommendations",
+      "Lack_Reviews",
+      "Unavailability_COD",
+      "Hard_Return_Service",
+      "Shipping_Cost",
+      "Delivery_Time",
+      "Monthly_Online_Shopping",
+      "Daily_H_Using_Phone",
+      "Gender",
+      "Education",
+      "Monthly_Income"
+    ]
+  }
+}

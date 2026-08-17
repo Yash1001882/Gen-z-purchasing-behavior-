@@ -1,0 +1,41 @@
+{
+  "engagement_active": [
+    "Post_Comments",
+    "Share_ad",
+    "Look_For_More_Info"
+  ],
+  "engagement_passive": [
+    "Take_Glance",
+    "Check_Ad"
+  ],
+  "engagement_negative": [
+    "Ignore_ad"
+  ],
+  "credibility": [
+    "Ad_ndorsers_specialized",
+    "SM_Influencers_Recommendations"
+  ],
+  "popularity": [
+    "Ad_Endorsers_Not_Specialized",
+    "Repeated_Exposure",
+    "SM_Marketing_Campaigns"
+  ],
+  "trust_ewom": [
+    "SM_Users_Recommendations"
+  ],
+  "trust_barriers": [
+    "Lack_Reviews",
+    "Unavailability_COD",
+    "Hard_Return_Service",
+    "Shipping_Cost",
+    "Delivery_Time"
+  ],
+  "platforms": [
+    "Snapchatl_Ads",
+    "YouTubel_Ads",
+    "Twitterl_Ads",
+    "Instagraml_Ads",
+    "TikTokl_Ads",
+    "Facebook_Ads"
+  ]
+}
